@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PAYMENT BY ZULL MARKET</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060607;
+    --panel:#0f1113;
+    --muted:#9aa3b2;
+    --accent:#7c4dff;
+    --accent2:#ff3d81;
+    --success:#22c55e;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:#eaf2ff}
+  html,body{height:100%;margin:0;background:
+    radial-gradient(900px 360px at 10% 10%, rgba(124,77,255,0.04), transparent 6%),
+    radial-gradient(700px 260px at 90% 90%, rgba(255,61,129,0.03), transparent 8%),
+    var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  .wrap{max-width:980px;margin:36px auto;padding:22px;}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:18px;box-shadow:0 12px 40px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03)}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;font-size:20px;box-shadow:0 8px 30px rgba(124,77,255,0.12)}
+  header h1{margin:0;font-size:20px}
+  header p{margin:0;color:var(--muted);font-size:13px}
+
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+  @media (max-width:880px){ .grid{grid-template-columns:1fr} }
+
+  /* left */
+  .left .store{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .store .icon{width:56px;height:56px;border-radius:10px;background:#0b0b0c;display:grid;place-items:center;font-weight:700}
+  .methods{display:flex;flex-direction:column;gap:12px}
+  .method{background:var(--panel);padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,0.02)}
+  .method .left{display:flex;gap:12px;align-items:center}
+  .badge{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:grid;place-items:center;font-weight:700}
+  .meta .label{font-weight:700}
+  .meta .number{margin-top:4px;font-weight:800;letter-spacing:1px}
+  .meta .owner{margin-top:4px;color:var(--muted);font-size:13px}
+  .actions{display:flex;gap:8px;align-items:center}
+  .btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700;background:transparent;color:#dfe9ff;border:1px solid rgba(255,255,255,0.03);display:inline-flex;gap:8px;align-items:center}
+  .btn.copy{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0}
+  .btn.call{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+  .note{margin-top:12px;color:var(--muted);font-size:13px}
+  
+  /* right */
+  .right{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.03)}
+  .qimg{width:220px;height:220px;border-radius:10px;border:8px solid #fff;padding:6px;background:#fff;object-fit:contain}
+  .qtxt{color:var(--muted);text-align:center}
+  .qlinks{display:flex;flex-direction:column;gap:8px;width:100%;align-items:center}
+  .link{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:10px;text-decoration:none;color:#fff;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02);width:100%;justify-content:center}
+  .link.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border:0}
+  .groups{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .group-link{display:inline-block;color:var(--accent);text-decoration:underline;word-break:break-word}
+
+  footer{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+
+  /* toast */
+  #toast{position:fixed;right:20px;bottom:20px;background:var(--success);color:#04210b;padding:10px 14px;border-radius:10px;display:none;box-shadow:0 10px 30px rgba(2,6,23,0.7)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="logo">ZM</div>
+        <div>
+          <h1>PAYMENT BY ZULL MARKET 💸</h1>
+          <p>List pembayaran — pastikan kirim bukti transfer</p>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- LEFT: payment details -->
+        <div class="left">
+          <div class="store">
+            <div class="icon">ZM</div>
+            <div>
+              <h2>ZULL MARKET</h2>
+              <small style="color:var(--muted)">Pembayaran resmi</small>
+            </div>
+          </div>
+
+          <div class="methods" aria-live="polite">
+            <!-- DANA -->
+            <div class="method" role="group" aria-label="DANA">
+              <div class="left">
+                <div class="badge" aria-hidden>
+                  <svg width="44" height="26" viewBox="0 0 44 26" xmlns="http://www.w3.org/2000/svg"><text x="2" y="18" fill="white" font-weight="700" font-size="12">DANA</text></svg>
+                </div>
+                <div class="meta">
+                  <div class="label">DANA</div>
+                  <div class="number" id="dana-number">081252246416</div>
+                  <div class="owner">NAMA: SITINAYAH</div>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="btn copy" onclick="copyToClipboard('#dana-number')">SALIN</button>
+                <a class="btn call" href="tel:+6281252246416">PANGGIL</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="note"><strong>NOTE:</strong> JANGAN LUPA KIRIM <strong>BUKTI TF</strong> YA 🙏</div>
+
+          <div style="margin-top:14px">
+            <h3 style="margin:0 0 8px 0;color:var(--muted)">Grup WhatsApp JB</h3>
+            <div class="groups">
+              <a class="group-link" href="https://chat.whatsapp.com/BenHDitZ6ogCDHk0OyIyLf?mode=ems_copy_t" target="_blank" rel="noopener">https://chat.whatsapp.com/BenHDitZ6ogCDHk0OyIyLf?mode=ems_copy_t</a>
+              <a class="group-link" href="https://chat.whatsapp.com/Cuxb32xTsHnGx7Cen2Y3sy?mode=ems_copy_t" target="_blank" rel="noopener">https://chat.whatsapp.com/Cuxb32xTsHnGx7Cen2Y3sy?mode=ems_copy_t</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: QRIS + actions -->
+        <aside class="right">
+          <img id="qris-img" class="qimg" src="qris.png" alt="QRIS - scan untuk bayar (https://www.imghippo.com/i/JtTC7570HLw.jpg)">
+          <div class="qtxt">Scan QRIS untuk membayar langsung atau klik tombol di bawah</div>
+
+          <div class="qlinks" style="width:100%;display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <a id="open-qris" class="link primary" href="qris.png" target="_blank" rel="noopener">Buka QRIS</a>
+            <a id="download-qris" class="link" href="qris.png" download="qris-zullmarket.png">Download QRIS</a>
+          </div>
+
+          <div style="margin-top:6px;color:var(--muted);font-size:13px;text-align:center">Atau gunakan scan di aplikasi dompet digitalmu</div>
+        </aside>
+      </div>
+
+      <footer>Terima kasih. Hubungi admin jika perlu bantuan.</footer>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite">Disalin ke clipboard</div>
+
+<script>
+  // Copy helper
+  function copyToClipboard(selector){
+    const el = document.querySelector(selector);
+    if(!el) return;
+    const text = el.textContent.trim();
+    if(!text) return;
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(()=> showToast('Nomor disalin: ' + text)).catch(()=> fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('Nomor disalin: ' + text); } catch(e){ alert('Salin manual: ' + text); }
+    ta.remove();
+  }
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    t.style.opacity = '1';
+    setTimeout(()=>{ t.style.transition='opacity 400ms'; t.style.opacity='0'; }, 1400);
+    setTimeout(()=>{ t.style.display='none'; t.style.transition=''; }, 2000);
+  }
+
+  // If qris image missing — show placeholder and disable links
+  window.addEventListener('load', ()=>{
+    const img = document.getElementById('qris-img');
+    img.addEventListener('error', ()=>{
+      img.src = 'data:image/svg+xml;base64,' + btoa(
+        `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'><rect width='100%' height='100%' fill='#111'/><g fill='#888'><rect x='60' y='60' width='150' height='150' rx='12'/><rect x='390' y='60' width='150' height='150' rx='12'/><rect x='60' y='390' width='150' height='150' rx='12'/><text x='300' y='320' font-size='20' font-family='Inter,Arial' text-anchor='middle' fill='#bbb'>QRIS image not found</text></g></svg>`
+      );
+      document.getElementById('open-qris').href = '#';
+      const dl = document.getElementById('download-qris');
+      dl.removeAttribute('href');
+      dl.style.opacity = '0.5';
+    });
+  });
+</script>
+</body>
+</html>
